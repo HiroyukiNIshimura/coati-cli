@@ -45,7 +45,7 @@ pub struct Reply {
 
 impl Reply {
     pub fn ok(&self) -> bool {
-        self.status.is_success() || self.status.is_redirection()
+        self.status.is_success()
     }
 }
 
@@ -141,4 +141,24 @@ pub fn ensure_success(reply: &Reply, what: &str) -> Result<()> {
         bail!("{what}: HTTP {}", reply.status);
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Reply;
+    use reqwest::StatusCode;
+
+    fn reply(status: StatusCode) -> Reply {
+        Reply {
+            status,
+            text: String::new(),
+        }
+    }
+
+    #[test]
+    fn only_success_status_codes_are_ok() {
+        assert!(reply(StatusCode::NO_CONTENT).ok());
+        assert!(!reply(StatusCode::NOT_MODIFIED).ok());
+        assert!(!reply(StatusCode::BAD_REQUEST).ok());
+    }
 }
