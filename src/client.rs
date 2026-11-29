@@ -38,6 +38,9 @@ impl Request {
     }
 }
 
+git config --global user.name "Nishimura Hiroyuki"
+git config --global user.email "j69jp@me.com"
+
 pub struct Reply {
     pub status: reqwest::StatusCode,
     pub text: String,
